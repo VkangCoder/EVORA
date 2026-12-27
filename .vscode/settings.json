@@ -24,6 +24,18 @@
 
   "eslint.workingDirectories": ["./frontend"],
 
+  // Tailwind v4 dùng các at-rule ngoài chuẩn CSS (@theme, @apply, @custom-variant,
+  // @source, @utility...). Trình kiểm tra CSS/SCSS mặc định của VS Code không biết
+  // chúng nên báo "Unknown at rule". Tailwind xử lý ở bước build, không phải lỗi.
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+
+  // Gợi ý class Tailwind bên trong cva() và cn()
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cn\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
+  ],
+
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   }

@@ -5,6 +5,10 @@
     "charliermarsh.ruff",
     "esbenp.prettier-vscode",
     "dbaeumer.vscode-eslint",
-    "editorconfig.editorconfig"
+    "bradlc.vscode-tailwindcss",
+    "editorconfig.editorconfig",
+    "eamodio.gitlens",
+    "ms-azuretools.vscode-containers",
+    "r5n.es-js-snippets"
   ]
 }
