@@ -370,7 +370,7 @@ Alembic (**chưa khởi tạo**, xem [mục 11](#11-trạng-thái-dự-án)):
 
 | Lệnh                                         | Tác dụng                                                    |
 | -------------------------------------------- | ----------------------------------------------------------- |
-| `alembic init -t async alembic`              | Khởi tạo migration — chỉ chạy một lần duy nhất cho cả dự án |
+| `alembic init -t async migrations`           | Khởi tạo migration — chỉ chạy một lần duy nhất cho cả dự án |
 | `alembic revision --autogenerate -m "mô tả"` | Sinh file migration từ thay đổi của models                  |
 | `alembic upgrade head`                       | Áp dụng toàn bộ migration còn thiếu                         |
 | `alembic downgrade -1`                       | Lùi lại 1 bước                                              |
@@ -767,7 +767,7 @@ Dùng editor khác thì tự cấu hình tương đương, nếu không diff s�
 
 - Khung thư mục backend phân lớp đầy đủ
 - `backend/app/core/config.py` — lớp Settings đọc `.env`
-- `backend/app/db.py` — async engine, `async_sessionmaker`, Redis client, dependency `get_session()`
+- `backend/app/core/database.py` — async engine, `async_sessionmaker`, Redis client, dependency `get_session()`
 - `backend/app/main.py` — endpoint `/health` kiểm tra thật kết nối DB và Redis
 - `docker-compose.yml` — PostgreSQL 16 + Redis 7
 - Frontend: Vite 8 + React 19 + TypeScript + Tailwind v4 + shadcn, 6 component UI, alias `@/`, bộ favicon, font Be Vietnam Pro và Bricolage Grotesque
