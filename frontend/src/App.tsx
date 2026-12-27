@@ -1,10 +1,10 @@
-import { Button } from './components/ui/button';
+import './App.css';
 
 function App() {
   return (
-    <div className="bg-center">
-      <Button>Demo</Button>
-    </div>
+    <>
+      <h1>Hello world</h1>
+    </>
   );
 }
 
