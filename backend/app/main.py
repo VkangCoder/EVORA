@@ -1,13 +1,29 @@
 from fastapi import FastAPI
+from sqlalchemy import text
 
-app = FastAPI(title="Event Ticketing & Management Platform", version="1.0.0")
+from app.db import engine, redis_client
+
+app = FastAPI(title="EVORA API", version="1.0.0")
 
 
 @app.get("/")
 async def root():
-    return {"message": "Event Ticketing API"}
+    return {"message": "EVORA API"}
 
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy"}
+    result = {"db": "ok", "redis": "ok"}
+
+    try:
+        async with engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+    except Exception:
+        result["db"] = "error"
+
+    try:
+        await redis_client.ping()
+    except Exception:
+        result["redis"] = "error"
+
+    return result

@@ -1,0 +1,13 @@
+from redis.asyncio import Redis
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+
+from app.core.config import settings
+
+engine = create_async_engine(settings.database_url)
+SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+redis_client = Redis.from_url(settings.redis_url)
+
+
+async def get_session():
+    async with SessionLocal() as session:
+        yield session
