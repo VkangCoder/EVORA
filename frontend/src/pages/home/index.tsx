@@ -2,65 +2,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-
+import EventCard from '@/components/organisms/event-card';
 import { paths } from '@/routes/paths';
+import { categories, events } from './eventMock';
 
-
-
-const events = [
-  {
-    id: 1,
-    category: 'Music',
-    type: 'CONCERT',
-    title: 'Nhật Thực – Live in Concert',
-    date: 'Sat 20 Feb · 19:30',
-    city: 'TP. Hồ Chí Minh',
-    price: '450.000đ',
-    color: 'bg-[#FF6845]',
-    artwork: 'circle',
-    status: 'Selling fast',
-  },
-  {
-    id: 2,
-    category: 'Music',
-    type: 'LIVE MUSIC',
-    title: 'Sài Gòn Jazz Nights, Vol. 7',
-    date: 'Fri 12 Feb · 20:00',
-    city: 'TP. Hồ Chí Minh',
-    price: '380.000đ',
-    color: 'bg-[#24366F]',
-    artwork: 'music',
-    status: 'Few seats left',
-  },
-  {
-    id: 3,
-    category: 'Workshops',
-    type: 'WORKSHOP',
-    title: 'Gốm Tay: Ceramic Hands Workshop',
-    date: 'Sun 14 Feb · 09:30',
-    city: 'Hà Nội',
-    price: '280.000đ',
-    color: 'bg-[#C98F61]',
-    artwork: 'pottery',
-    status: 'On sale',
-  },
-  {
-    id: 4,
-    category: 'Live shows',
-    type: 'LIVE SHOW',
-    title: 'Hà Nội Stand-up Showcase',
-    date: 'Sat 27 Feb · 19:00',
-    city: 'Hà Nội',
-    price: '220.000đ',
-    color: 'bg-[#087C72]',
-    artwork: 'chat',
-    status: 'On sale',
-  },
-];
-
-const categories = ['All', 'Music', 'Live shows', 'Workshops'];
-
-export function Component() {
+export default function HomePage () {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedCity, setSelectedCity] = useState('All');
   const [selectedDate, setSelectedDate] = useState('All');
@@ -73,19 +19,17 @@ export function Component() {
       selectedCity === 'All' || event.city === selectedCity;
 
     const matchesDate =
-      selectedDate === 'All' || event.date.includes('Feb');
+  selectedDate === 'All' || event.date.includes(selectedDate);
 
     return matchesCategory && matchesCity && matchesDate;
   });
 
   return (
-    <>
+
     <main>
-      {/* =========================================
-          HERO SECTION
-      ========================================= */}
+      {/* HERO SECTION */}
       <section className="bg-[#111111] px-6 py-12 text-white md:py-16">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-310 items-center gap-10 lg:grid-cols-2">
 
           {/* Nội dung giới thiệu */}
           <div className="flex flex-col items-start">
@@ -93,44 +37,48 @@ export function Component() {
               Featured · Sat 20 Feb 2027
             </p>
 
-            <h1 className="max-w-[580px] text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+            <h1 className="max-w-145 text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
               Discover
               <br />
               Your Moments.
             </h1>
 
-            <p className="mt-5 max-w-[420px] text-sm leading-6 text-gray-300">
+            <p className="mt-5 max-w-105 text-sm leading-6 text-gray-300">
               Concerts, live shows and workshops across Vietnam.
               See exactly where you will sit before you pay.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                to={paths.eventSeats(1)}
+                to={paths.events.detail(1)}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#E94325] px-5 py-3 text-sm font-semibold transition hover:bg-[#FF5A38]"
               >
                 Choose your seat
                 <ArrowRight size={16} />
               </Link>
 
-              <a
-                href="#happening-soon"
-                className="rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
-              >
-                Browse all events
-              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById('happening-soon')
+                    ?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white/10">
+                  Browse all events
+              </button>
             </div>
           </div>
 
           {/* Banner sự kiện nổi bật */}
-          <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="relative mx-auto w-full max-w-140">
             <div className="relative flex aspect-[1.3/1] items-center justify-center overflow-hidden rounded-[28px] bg-[#FF6845]">
 
               {/* Hình trang trí */}
               <div className="absolute left-[7%] top-[16%] flex flex-col gap-2">
-                <span className="h-[3px] w-12 rounded-full bg-[#171717]" />
-                <span className="h-[3px] w-9 rounded-full bg-[#171717]" />
-                <span className="h-[3px] w-12 rounded-full bg-[#171717]" />
+                <span className="h-0.75 w-12 rounded-full bg-[#171717]" />
+                <span className="h-0.75 w-9 rounded-full bg-[#171717]" />
+                <span className="h-0.75 w-12 rounded-full bg-[#171717]" />
               </div>
 
               {/* Vòng tròn nghệ thuật */}
@@ -139,7 +87,7 @@ export function Component() {
 
                 <div className="flex size-[72%] items-center justify-center rounded-full bg-[#111111]" />
 
-                <span className="absolute left-[12%] top-[30%] h-[18%] w-[5px] rotate-[20deg] rounded-full bg-white" />
+                <span className="absolute left-[12%] top-[30%] h-[18%] w-1.25 rotate-20 rounded-full bg-white" />
               </div>
 
               {/* Thông tin sự kiện */}
@@ -165,14 +113,12 @@ export function Component() {
         </div>
       </section>
 
-      {/* =========================================
-          HAPPENING SOON
-      ========================================= */}
+      {/* HAPPENING SOON */}
       <section
         id="happening-soon"
         className="bg-[#F7F5EF] px-6 py-10 text-[#171717] md:py-12"
       >
-        <div className="mx-auto max-w-[1240px]">
+        <div className="mx-auto max-w-310">
 
           {/* Tiêu đề và bộ lọc */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -226,88 +172,11 @@ export function Component() {
           {/* Danh sách sự kiện */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {filteredEvents.map((event) => (
-              <Link
+              <EventCard
                 key={event.id}
-                to={paths.eventDetail(event.id)}
-                className="group overflow-hidden rounded-2xl border border-[#E5E2D9] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                {/* Hình minh họa */}
-                <div
-                  className={`relative flex aspect-[1.35/1] items-center justify-center overflow-hidden ${event.color}`}
-                >
-                  {event.artwork === 'circle' && (
-                    <div className="relative flex aspect-square w-[52%] items-center justify-center rounded-full border border-white">
-                      <div className="absolute inset-[10%] rounded-full border border-dotted border-[#171717]" />
-                      <div className="size-[70%] rounded-full bg-[#111111]" />
-                      <span className="absolute left-[10%] top-[28%] h-[20%] w-1 rotate-12 rounded-full bg-white" />
-                    </div>
-                  )}
-
-                  {event.artwork === 'music' && (
-                    <div className="flex h-[55%] items-end gap-3">
-                      <span className="h-[55%] w-3 rounded-full bg-[#FFE8A3]" />
-                      <span className="h-[90%] w-3 rounded-full bg-[#FFE8A3]" />
-                      <span className="h-[75%] w-3 rounded-full bg-[#FFE8A3]" />
-                      <span className="h-full w-3 rounded-full bg-[#FFE8A3]" />
-                      <span className="h-[60%] w-3 rounded-full bg-[#FFE8A3]" />
-                    </div>
-                  )}
-
-                  {event.artwork === 'pottery' && (
-                    <div className="relative flex flex-col items-center">
-                      <div className="mb-3 h-5 w-12 rounded-md bg-[#F9E6CA]" />
-                      <div className="flex h-20 w-20 items-center justify-center rounded-t-full border-[5px] border-b-0 border-[#FFF2DB]">
-                        <div className="h-10 w-10 rounded-t-full border-[4px] border-b-0 border-[#FFF2DB]" />
-                      </div>
-                    </div>
-                  )}
-
-                  {event.artwork === 'chat' && (
-                    <div className="relative flex h-16 w-[70%] items-center justify-center gap-3 rounded-xl bg-[#FFE04E]">
-                      <span className="size-2 rounded-full bg-[#087C72]" />
-                      <span className="size-2 rounded-full bg-[#087C72]" />
-                      <span className="size-2 rounded-full bg-[#087C72]" />
-                      <div className="absolute -bottom-4 left-6 size-0 border-x-[12px] border-t-[16px] border-x-transparent border-t-[#FFE04E]" />
-                    </div>
-                  )}
-
-                  {event.id === 2 && (
-                    <span className="absolute right-[10%] top-[12%] size-4 rounded-full bg-[#FF6845]" />
-                  )}
-                </div>
-
-                {/* Thông tin sự kiện */}
-                <div className="p-4">
-                  <p className="text-[10px] font-bold text-[#E94325]">
-                    {event.type}
-                  </p>
-
-                  <h3 className="mt-1 min-h-[42px] text-sm font-bold leading-5 transition group-hover:text-[#E94325]">
-                    {event.title}
-                  </h3>
-
-                  <p className="mt-2 text-[11px] text-gray-500">
-                    {event.date} · {event.city}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold">
-                      from {event.price}
-                    </p>
-
-                    <span
-                      className={`whitespace-nowrap rounded-full px-2 py-1 text-[9px] font-medium ${
-                        event.status === 'Selling fast' ||
-                        event.status === 'Few seats left'
-                          ? 'bg-[#FFF0DB] text-[#A65B00]'
-                          : 'bg-[#E4F4E9] text-[#287548]'
-                      }`}
-                    >
-                      {event.status}
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                event={event}
+                type="default"
+              />
             ))}
           </div>
 
@@ -331,14 +200,34 @@ export function Component() {
               </button>
             </div>
           )}
+
+
+          {/* Không có sự kiện */}
+          {filteredEvents.length === 0 && (
+            <div className="py-16 text-center">
+              <p className="text-sm text-gray-500">
+                No events found in this category.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveCategory('All');
+                  setSelectedCity('All');
+                  setSelectedDate('All');
+                }}
+                className="mt-3 text-sm font-semibold text-[#E94325] hover:underline"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
         </div>
       </section>
-         {/* =========================================
-          3. BOOKING STEPS
-      ========================================= */}
+         {/* 3. BOOKING STEPS */}
 
       <section className="bg-[#F7F5EF] px-6 pb-12 pt-2 text-[#171717] md:pb-16">
-        <div className="mx-auto max-w-[1240px]">
+        <div className="mx-auto max-w-310">
 
           <h2 className="mb-6 text-2xl font-bold tracking-tight">
             Your seat, in under two minutes
@@ -406,8 +295,8 @@ export function Component() {
     </main>
 
 
-  </>
+
   );
 }
 
-Component.displayName = 'HomePage';
+

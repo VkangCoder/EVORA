@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   Globe,
   Mail,
-  
+
 } from 'lucide-react';
 import { Link } from 'react-router';
 import evoraLogo from '@/assets/evora-2-sunrise-lockup-reversed.svg';
@@ -25,8 +25,8 @@ const footerLinks = {
 };
 export default function AppFooter() {
   return (
-     <footer className="bg-[#111111] px-6 pb-6 pt-12 text-white md:pt-16">
-      <div className="mx-auto max-w-[1240px]">
+    <footer className="w-full bg-[#111111] px-6 pb-6 pt-12 text-white md:px-10 md:pt-16 xl:px-16">
+      <div className="mx-auto w-full max-w-none">
 
         {/* Main footer content */}
         <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -45,7 +45,7 @@ export default function AppFooter() {
             />
             </Link>
 
-            <p className="mt-5 max-w-[300px] text-sm leading-6 text-white/55">
+            <p className="mt-5 max-w-75 text-sm leading-6 text-white/55">
               Every event has a moment worth remembering.
               Discover events, choose your seat and make
               your next memory with EVORA.

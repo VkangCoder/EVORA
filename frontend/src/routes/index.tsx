@@ -1,85 +1,91 @@
+
 import { createBrowserRouter } from 'react-router';
 
+import { paths } from './paths';
 import MainLayout from '@/layouts/main-layout';
-import { paths } from '@/routes/paths';
+
+import HomePage from '@/pages/home';
+import LoginPage from '@/pages/auth/login';
+import RegisterPage from '@/pages/auth/register';
+import MyTicketsPage from '@/pages/my-tickets';
+import CheckoutPage from '@/pages/checkout';
+
+import EventDetailPage from '@/pages/events/event-detail';
+import EventSeatsPage from '@/pages/events/event-seats';
+
+import ApprovalsPage from '@/pages/cms/approvals';
+import CheckinPage from '@/pages/cms/checkin';
+import OrdersPage from '@/pages/cms/orders';
+import EventNewPage from '@/pages/cms/events/new';
+import CmsEventDetailPage from '@/pages/cms/events/detail';
+import VenueNewPage from '@/pages/cms/venues/new';
+import VenueDetailPage from '@/pages/cms/venues/detail';
+
+import NotFoundPage from '@/pages/not-found';
 
 export const router = createBrowserRouter([
   {
-    path: '/',
-    Component: MainLayout,
+    element: <MainLayout />,
     children: [
-      // Trang khách hàng
       {
-        index: true,
-        lazy: () => import('@/pages/home'),
+        path: paths.home,
+        element: <HomePage />,
       },
       {
-        path: paths.login.slice(1),
-        lazy: () => import('@/pages/auth/login'),
+        path: paths.login,
+        element: <LoginPage />,
       },
       {
-        path: paths.register.slice(1),
-        lazy: () => import('@/pages/auth/register'),
+        path: paths.register,
+        element: <RegisterPage />,
       },
       {
-        path: paths.myTickets.slice(1),
-        lazy: () => import('@/pages/my-tickets'),
-      },
-
-      // Sự kiện công khai
-      {
-        path: paths.eventDetail(':id').slice(1),
-        lazy: () => import('@/pages/events/event-detail'),
+        path: paths.myTickets,
+        element: <MyTicketsPage />,
       },
       {
-        path: paths.eventSeats(':id').slice(1),
-        lazy: () => import('@/pages/events/event-seats'),
-      },
-
-      // Thanh toán
-      {
-        path: paths.checkout(':orderId').slice(1),
-        lazy: () => import('@/pages/checkout'),
-      },
-
-      // CMS - Địa điểm
-      {
-        path: paths.cmsVenueNew.slice(1),
-        lazy: () => import('@/pages/cms/venues/new'),
+        path: '/events/:id',
+        element: <EventDetailPage />,
       },
       {
-        path: paths.cmsVenueDetail(':id').slice(1),
-        lazy: () => import('@/pages/cms/venues/detail'),
-      },
-
-      // CMS - Sự kiện
-      {
-        path: paths.cmsEventNew.slice(1),
-        lazy: () => import('@/pages/cms/events/new'),
+        path: '/events/:id/seats',
+        element: <EventSeatsPage />,
       },
       {
-        path: paths.cmsEventDetail(':id').slice(1),
-        lazy: () => import('@/pages/cms/events/detail'),
-      },
-
-      // CMS - Quản lý
-      {
-        path: paths.cmsApprovals.slice(1),
-        lazy: () => import('@/pages/cms/approvals'),
+        path: '/checkout/:orderId',
+        element: <CheckoutPage />,
       },
       {
-        path: paths.cmsOrders.slice(1),
-        lazy: () => import('@/pages/cms/orders'),
+        path: paths.cms.approvals,
+        element: <ApprovalsPage />,
       },
       {
-        path: paths.cmsCheckin.slice(1),
-        lazy: () => import('@/pages/cms/checkin'),
+        path: paths.cms.checkin,
+        element: <CheckinPage />,
       },
-
-      // Không tìm thấy trang
+      {
+        path: paths.cms.orders,
+        element: <OrdersPage />,
+      },
+      {
+        path: paths.cms.events.new,
+        element: <EventNewPage />,
+      },
+      {
+        path: paths.cms.events.detail(':id'),
+        element: <CmsEventDetailPage />,
+      },
+      {
+        path: paths.cms.venues.new,
+        element: <VenueNewPage />,
+      },
+      {
+        path: paths.cms.venues.detail(':id'),
+        element: <VenueDetailPage />,
+      },
       {
         path: '*',
-        lazy: () => import('@/pages/not-found'),
+        element: <NotFoundPage />,
       },
     ],
   },

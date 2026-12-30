@@ -1,28 +1,32 @@
-
 export const paths = {
-  // Trang khách hàng
   home: '/',
-  register: '/register',
+
+  // Customer
   login: '/login',
+  register: '/register',
   myTickets: '/my-tickets',
 
-  // Sự kiện công khai
-  eventDetail: (id: string | number) => `/events/${id}`,
-  eventSeats: (id: string | number) => `/events/${id}/seats`,
+  // Events
+  events: {
+    detail: (id: string | number) => `/events/${id}`,
+    seats: (id: string | number) => `/events/${id}/seats`,
+  },
 
-  // Thanh toán
+  // Checkout
   checkout: (orderId: string | number) => `/checkout/${orderId}`,
 
-  // CMS - Địa điểm
-  cmsVenueNew: '/cms/venues/new',
-  cmsVenueDetail: (id: string | number) => `/cms/venues/${id}`,
-
-  // CMS - Sự kiện
-  cmsEventNew: '/cms/events/new',
-  cmsEventDetail: (id: string | number) => `/cms/events/${id}`,
-
-  // CMS - Quản lý
-  cmsApprovals: '/cms/approvals',
-  cmsOrders: '/cms/orders',
-  cmsCheckin: '/cms/checkin',
+  // CMS
+  cms: {
+    venues: {
+      new: '/cms/venues/new',
+      detail: (id: string | number) => `/cms/venues/${id}`,
+    },
+    events: {
+      new: '/cms/events/new',
+      detail: (id: string | number) => `/cms/events/${id}`,
+    },
+    approvals: '/cms/approvals',
+    orders: '/cms/orders',
+    checkin: '/cms/checkin',
+  },
 };

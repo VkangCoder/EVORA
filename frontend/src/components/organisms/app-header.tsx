@@ -60,7 +60,7 @@ export default function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111111] text-white">
-      <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-6 px-6">
+      <div className="mx-auto flex min-h-19.5 max-w-360 items-center justify-between gap-6 px-6">
 
        {/* Logo EVORA */}
         <Link
@@ -82,7 +82,7 @@ export default function AppHeader() {
         {/* Danh mục và gạch cam */}
         <nav
           ref={navRef}
-          className="relative hidden h-[78px] items-center gap-8 lg:flex"
+          className="relative hidden h-19.5 items-center gap-8 lg:flex"
           onMouseLeave={() => moveIndicator(activeCategory)}
         >
           {categories.map((category) => (
@@ -109,7 +109,7 @@ export default function AppHeader() {
 
           {/* Gạch cam trượt theo chuột */}
           <span
-            className="pointer-events-none absolute bottom-0 h-[3px] rounded-full bg-[#F04B2E] transition-all duration-300 ease-in-out"
+            className="pointer-events-none absolute bottom-0 h-0.75 rounded-full bg-[#F04B2E] transition-all duration-300 ease-in-out"
             style={{
               left: `${indicator.left}px`,
               width: `${indicator.width}px`,
@@ -118,7 +118,7 @@ export default function AppHeader() {
         </nav>
 
         {/* Ô tìm kiếm */}
-        <div className="hidden h-[46px] w-[500px] shrink-0 items-center gap-3 rounded-full border border-white/15 bg-[#202024] px-5 lg:flex">
+        <div className="hidden h-11.5 w-125 shrink-0 items-center gap-3 rounded-full border border-white/15 bg-[#202024] px-5 lg:flex">
           <Search size={18} className="shrink-0 text-gray-400" />
 
           <input
@@ -130,7 +130,7 @@ export default function AppHeader() {
         </div>
 
         {/* Dropdown địa điểm */}
-        <div className="relative hidden h-[46px] w-[164px] shrink-0 md:block">
+        <div className="relative hidden h-11.5 w-41 shrink-0 md:block">
           <button
             type="button"
             onClick={() => setIsLocationOpen((prev) => !prev)}

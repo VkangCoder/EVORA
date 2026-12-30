@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 import { paths } from '@/routes/paths';
 
-export function Component() {
+export default function NotFoundPage() {
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="text-8xl font-bold text-primary">404</h1>
@@ -26,4 +26,4 @@ export function Component() {
   );
 }
 
-Component.displayName = 'NotFoundPage';
+
