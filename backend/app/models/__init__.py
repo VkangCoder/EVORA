@@ -8,6 +8,9 @@ from app.models.ticket_tier import TicketTier
 from app.models.user import User
 from app.models.venue import Venue
 from app.models.zone import Zone
+from app.models.order import Order
+from app.models.order_item import OrderItem
+from app.models.payment import Payment
 
 __all__ = [
     "Base",
@@ -20,4 +23,7 @@ __all__ = [
     "User",
     "Venue",
     "Zone",
+    "Order",
+    "OrderItem",
+    "Payment",
 ]
