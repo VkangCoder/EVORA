@@ -737,7 +737,7 @@ Quy định đầy đủ nằm ở tài liệu riêng: **[docs/frontend-conventi
 | Quy ước                 | Giá trị                                                                |
 | ----------------------- | ---------------------------------------------------------------------- |
 | Kiến trúc               | Hybrid Atomic Design + Feature-based                                   |
-| Tên thư mục và file     | `kebab-case` — khớp shadcn, tránh lỗi hoa/thường trên CI Linux         |
+| Tên thư mục và file     | ` PascalCase ` — khớp shadcn, tránh lỗi hoa/thường trên CI Linux         |
 | Tên component           | `PascalCase`                                                           |
 | Tên hook                | File `use-<tên>.ts`, hàm `use<Tên>`                                    |
 | Entry point component   | `index.tsx` (Component Folder Pattern)                                 |

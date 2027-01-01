@@ -286,8 +286,10 @@ Khi một component trong feature bắt đầu được feature thứ hai dùng 
 
 | Loại | Quy ước | Ví dụ đúng | Ví dụ sai |
 |---|---|---|---|
-| **Thư mục** | `kebab-case` | `event-detail/`, `main-layout/` | `EventDetail/`, `event_detail/` |
-| **File component** | `kebab-case.tsx` | `event-card.tsx`, `index.tsx` | `EventCard.tsx` |
+| **Thư mục component / layout / page** | `PascalCase` | `EventCard/`, `MainLayout/` | `event-card/`, `event_card/` |
+| **Thư mục gom nhóm** | `kebab-case` | `pages/customer/`, `lib/`, `mocks/` | `pages/Customer/` |
+| **File component** | `PascalCase.tsx` hoặc `index.tsx` | `HomePage.tsx`, `Header.tsx`, `index.tsx` | `home-page.tsx` |
+| **File trong `components/ui/`** | `kebab-case.tsx` | `button.tsx`, `dropdown-menu.tsx` | **Không sửa** — shadcn CLI sinh ra |
 | **Tên component** | `PascalCase` | `function EventCard()` | `function eventCard()` |
 | **File hook** | `use-<tên>.ts` | `use-event-list.ts` | `useEventList.ts` |
 | **Tên hook** | `camelCase`, bắt đầu bằng `use` | `useEventList` | `EventListHook` |
@@ -303,13 +305,13 @@ Khi một component trong feature bắt đầu được feature thứ hai dùng 
 | **File test** | `<tên file>.test.ts(x)` | `event-card.test.tsx` | `test-event-card.tsx` |
 | **Biến môi trường** | `VITE_UPPER_SNAKE` | `VITE_API_BASE_URL` | `API_BASE_URL` |
 
-### Vì sao file dùng `kebab-case` chứ không `PascalCase`
+### Vì sao component dùng `PascalCase`, riêng `components/ui/` giữ `kebab-case`
 
-shadcn CLI sinh file theo `kebab-case`: `button.tsx`, `dropdown-menu.tsx`, `alert-dialog.tsx`. Nếu phần còn lại của dự án dùng `PascalCase` thì `src/components/` sẽ lẫn lộn hai kiểu, và **không đổi được** vì CLI sẽ ghi đè khi cập nhật component.
+Dự án chọn `PascalCase` cho file component để **tên file trùng tên component** — mở tab editor là biết ngay đang sửa component nào, và `import HomePage from '@/pages/customer/HomePage'` không phải dịch tên qua lại.
 
-Chọn `kebab-case` cho mọi file là cách duy nhất để **nhất quán toàn dự án mà vẫn giữ nguyên quy ước shadcn** — đúng yêu cầu đặt ra.
+Ngoại lệ bắt buộc là `src/components/ui/`: shadcn CLI sinh file theo `kebab-case` (`button.tsx`, `dropdown-menu.tsx`) và sẽ **ghi đè** mỗi lần cập nhật component, nên đừng đổi tên chúng. Ranh giới rất rõ: trong `components/ui/` thì kebab-case, ngoài ra thì PascalCase.
 
-Thêm một lợi ích thực tế: Windows và macOS không phân biệt hoa thường trong tên file, Linux thì có. CI chạy trên Linux, nên `import './EventCard'` trỏ tới file tên `event-card.tsx` sẽ fail trên CI dù chạy ngon ở máy. Dùng `kebab-case` triệt để thì không bao giờ gặp lỗi này.
+**Cảnh báo về casing:** Windows và macOS không phân biệt hoa thường trong tên file, Linux thì có. CI chạy trên Linux, nên `import '@/components/card'` trỏ tới thư mục tên `Card/` sẽ fail trên CI dù chạy ngon ở máy. Khi đổi tên file/thư mục, **luôn đổi kèm mọi import trỏ tới nó** và chạy `npm run build` để `tsc` bắt lỗi lệch casing.
 
 ### Quy ước đặt tên theo ngữ nghĩa
 
@@ -698,7 +700,7 @@ export function Component() {
 Component.displayName = 'EventListPage';
 ```
 
-#### Layout — `src/layouts/main-layout/index.tsx`
+#### Layout — `src/layouts/MainLayout/index.tsx`
 
 ```tsx
 // src/layouts/main-layout/index.tsx
@@ -985,7 +987,7 @@ Theo thứ tự:
 5. Tạo `src/lib/axios.ts` và `src/lib/query-client.ts`
 6. Tạo `src/types/api.types.ts`
 7. Tạo `src/routes/paths.ts` và `src/routes/index.tsx`
-8. Tạo `src/layouts/main-layout/index.tsx`
+8. Tạo `src/layouts/MainLayout/index.tsx`
 9. Tạo `src/pages/home/index.tsx` và `src/pages/not-found/index.tsx`
 10. Viết lại `src/main.tsx` với `QueryClientProvider` + `RouterProvider`
 11. Xoá `src/App.tsx` và `src/App.css`

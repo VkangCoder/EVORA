@@ -1,22 +1,23 @@
 export const paths = {
   home: '/',
 
-  // Customer
+  // Auth
   login: '/login',
   register: '/register',
+
+  // Customer
   myTickets: '/my-tickets',
 
-  // Events
   events: {
     detail: (id: string | number) => `/events/${id}`,
     seats: (id: string | number) => `/events/${id}/seats`,
   },
 
-  // Checkout
   checkout: (orderId: string | number) => `/checkout/${orderId}`,
 
-  // CMS
+  // Dashboard (doanh nghiệp)
   cms: {
+    overview: '/cms',
     venues: {
       new: '/cms/venues/new',
       detail: (id: string | number) => `/cms/venues/${id}`,
