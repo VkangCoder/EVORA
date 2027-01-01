@@ -12,4 +12,5 @@ class Venue(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     organizer_id: Mapped[int] = mapped_column(ForeignKey("organizers.id"), index=True)
     name: Mapped[str] = mapped_column(String(200))
+    city: Mapped[str] = mapped_column(String(30), index=True, server_default="hcm")
     address: Mapped[str] = mapped_column(String(500))
