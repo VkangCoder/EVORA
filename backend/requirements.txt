@@ -18,6 +18,15 @@ alembic==1.20.1
 # --- Cache / Queue ---
 redis==8.2.1
 
+# --- Đăng nhập ---
+PyJWT==2.15.1 # tạo và đọc token.
+pwdlib[argon2]==0.4.2 # băm mật khẩu
+python-multipart==0.0.37 # đọc form đăng nhập.
+email-validator==2.4.0 # xác thực địa chỉ email
+
+google-auth[requests]==2.63.7
+pyotp==2.12.5
+
 # --- Công cụ phát triển ---
 # Nên tách sang requirements-dev.txt khi dự án lên production.
 pytest==9.2.0
