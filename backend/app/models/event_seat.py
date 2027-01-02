@@ -33,3 +33,7 @@ class EventSeat(Base):
     status: Mapped[str] = mapped_column(String(20), server_default="available")
     # Giờ hết hạn giữ ghế, chỉ có giá trị khi status là 'held'
     held_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Đơn nào đang giữ hoặc đã mua ghế
+    held_by_order_id: Mapped[int | None] = mapped_column(
+        ForeignKey("orders.id"), index=True
+    )
