@@ -1,23 +1,33 @@
-import {
-  BadgeCheck,
-  CalendarPlus,
-  LayoutDashboard,
-  MapPin,
-  Receipt,
-  ScanLine,
-} from 'lucide-react';
+import { BadgeCheck, CalendarPlus, LayoutDashboard, MapPin, Receipt, ScanLine } from 'lucide-react';
 import { NavLink } from 'react-router';
 
 import evoraLogo from '@/assets/evora-2-sunrise-icon.svg';
 import { paths } from '@/routes/paths';
 
-const navItems = [
-  { label: 'Tổng quan', to: paths.cms.overview, icon: LayoutDashboard, end: true },
-  { label: 'Tạo sự kiện', to: paths.cms.events.new, icon: CalendarPlus },
-  { label: 'Tạo địa điểm', to: paths.cms.venues.new, icon: MapPin },
-  { label: 'Đơn hàng', to: paths.cms.orders, icon: Receipt },
-  { label: 'Duyệt sự kiện', to: paths.cms.approvals, icon: BadgeCheck },
-  { label: 'Soát vé', to: paths.cms.checkin, icon: ScanLine },
+type CmsRole = 'admin' | 'manager' | 'staff';
+
+// Tạm đặt cứng, có đăng nhập (L04) thì lấy từ tài khoản
+const currentRole = 'manager' as CmsRole;
+
+const navItems: {
+  label: string;
+  to: string;
+  icon: typeof MapPin;
+  end?: boolean;
+  roles: CmsRole[];
+}[] = [
+  {
+    label: 'Tổng quan',
+    to: paths.cms.overview,
+    icon: LayoutDashboard,
+    end: true,
+    roles: ['admin', 'manager'],
+  },
+  { label: 'Tạo sự kiện', to: paths.cms.events.new, icon: CalendarPlus, roles: ['manager'] },
+  { label: 'Tạo địa điểm', to: paths.cms.venues.new, icon: MapPin, roles: ['manager'] },
+  { label: 'Đơn hàng', to: paths.cms.orders, icon: Receipt, roles: ['admin'] },
+  { label: 'Duyệt sự kiện', to: paths.cms.approvals, icon: BadgeCheck, roles: ['admin'] },
+  { label: 'Soát vé', to: paths.cms.checkin, icon: ScanLine, roles: ['staff'] },
 ];
 
 export default function Sidebar() {
@@ -40,22 +50,26 @@ export default function Sidebar() {
           Quản lý
         </p>
 
-        {navItems.map(({ label, to, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                isActive ? 'bg-[#E94325] text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'
-              }`
-            }
-          >
-            <Icon size={18} className="shrink-0" />
+        {navItems
+          .filter((item) => item.roles.includes(currentRole))
+          .map(({ label, to, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-[#E94325] text-white'
+                    : 'text-white/60 hover:bg-white/10 hover:text-white'
+                }`
+              }
+            >
+              <Icon size={18} className="shrink-0" />
 
-            <span className="truncate">{label}</span>
-          </NavLink>
-        ))}
+              <span className="truncate">{label}</span>
+            </NavLink>
+          ))}
       </nav>
     </aside>
   );
