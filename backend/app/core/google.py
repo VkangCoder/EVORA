@@ -50,7 +50,7 @@ def verify_credential(credential: str) -> GoogleAccount:
     if not claims.get("email") or not claims.get("email_verified"):
         raise InvalidGoogleCredentialError
 
-    email: str = claims["email"]
+    email: str = claims["email"].lower()
     return GoogleAccount(
         sub=claims["sub"],
         email=email,

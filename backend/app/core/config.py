@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # MAIL_FROM_ADDRESS: str
 
     # false: đăng nhập không hỏi mã. Chỉ dùng lúc thử API trên máy mình
-    login_code_required: bool = False
+    login_code_required: bool = True
 
     # Đăng nhập Google: để trống thì nút Google không dùng được
     google_client_id: str | None = None
