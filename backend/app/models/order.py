@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, func
@@ -21,16 +20,10 @@ class Order(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     code: Mapped[str] = mapped_column(String(20), unique=True)
-    user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id"), index=True
-    )
-    event_id: Mapped[int] = mapped_column(
-        ForeignKey("events.id"), index=True
-    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), index=True)
     total_vnd: Mapped[int] = mapped_column()
-    status: Mapped[str] = mapped_column(
-        String(20), server_default="pending_payment"
-    )
+    status: Mapped[str] = mapped_column(String(20), server_default="pending_payment")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
